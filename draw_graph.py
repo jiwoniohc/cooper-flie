@@ -4,8 +4,6 @@ from cflib.crazyflie import Crazyflie
 from cflib.crazyflie.syncCrazyflie import SyncCrazyflie
 from cflib.positioning.position_hl_commander import PositionHlCommander
 
-FLY_ENABLED = False
-
 URI = "radio://0/80/2M/E7E7E7E7E7" 
 
 START_X = 0.0
@@ -41,9 +39,6 @@ def main():
     print("Planned graph waypoints:")
     for point in points:
         print(point)
-
-    if not FLY_ENABLED:
-        return
 
     cflib.crtp.init_drivers()
     with SyncCrazyflie(URI, cf=Crazyflie(rw_cache="./cache")) as scf:
